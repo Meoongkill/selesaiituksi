@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // 1. Security Headers & Body Parser
 app.use(helmet());
@@ -33,20 +34,34 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', service: 'Kopjas ABM Secure API' });
 });
 
-// Nanti routes (auth, savings, loans, monitoring) dipasang di sini
-
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`Server berjalan di http://localhost:${PORT}`);
-});
-
+// 5. Routes
 const authRoutes = require('./routes/authRoutes');
-app.use('/api/auth', authRoutes);
-
-const savingsRoutes = require('./routes/savingsRoutes');
+const savingsRoutes = require('./routes/savingRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const monitoringRoutes = require('./routes/monitoringRoutes');
 
+app.use('/api/auth', authRoutes);
 app.use('/api/savings', savingsRoutes);
 app.use('/api/loans', loanRoutes);
 app.use('/api/monitoring', monitoringRoutes);
+
+// Jalankan server hanya di lokal (di Vercel diekspor sebagai serverless function)
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
+
+
+// Jalankan server hanya di lokal (di Vercel diekspor sebagai serverless function)
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
