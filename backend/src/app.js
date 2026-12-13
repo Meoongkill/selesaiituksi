@@ -36,7 +36,7 @@ app.get('/api/health', (req, res) => {
 
 // 5. Routes
 const authRoutes = require('./routes/authRoutes');
-const savingsRoutes = require('./routes/savingsRoutes');
+const savingsRoutes = require('./routes/savingRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const monitoringRoutes = require('./routes/monitoringRoutes');
 
